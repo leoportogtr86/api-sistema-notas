@@ -83,3 +83,8 @@
 
 19. **Backup e Restauração**:
     - Implementar funcionalidades para backup e restauração dos dados do sistema.
+
+
+### Segurança do exemplo
+
+A aplicação exige `MONGODB_URI` e escuta em `127.0.0.1` por padrão. Use `HOST` explicitamente apenas em rede isolada. Estes endpoints didáticos não têm autenticação/autorização para exposição pública. Não use dados reais no laboratório. A integração automatizada roda em MongoDB descartável, com registros sintéticos.

@@ -8,12 +8,10 @@ import notasRouter from './routes/notas';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '127.0.0.1';
 const mongodbUri = process.env.MONGODB_URI || '';
 
-mongoose.connect(mongodbUri)
-    .then(() => console.log('Conectado ao MongoDB'))
-    .catch(err => console.error('Erro ao conectar ao MongoDB', err));
 
 app.use(express.json());
 
@@ -25,6 +23,13 @@ app.get("/", (req: Request, res: Response) => {
     res.send("Rota inicial");
 })
 
-app.listen(PORT, () => {
-    console.log("Estamos online na porta " + PORT);
-})
+async function start() {
+    if (!mongodbUri) throw new Error('MONGODB_URI obrigatória');
+    await mongoose.connect(mongodbUri);
+    app.listen(PORT, HOST, () => console.log('API pronta'));
+}
+
+start().catch(() => {
+    console.error('Falha ao iniciar API: verifique MONGODB_URI e a conexão.');
+    process.exit(1);
+});
